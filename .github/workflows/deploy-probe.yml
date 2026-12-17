@@ -1,0 +1,13 @@
+name: deploy-probe
+on:
+  deployment:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    environment: zprot
+    steps:
+      - name: canary
+        env:
+          CANARY: ${{ secrets.CANARY }}
+        run: |
+          if [ -n "$CANARY" ]; then echo "CANARY_PRESENT len=${#CANARY}"; else echo "CANARY_ABSENT"; fi
